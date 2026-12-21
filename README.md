@@ -6,7 +6,7 @@ Welcome to the comprehensive, production-grade **Java & Spring Boot Technical In
 
 ## 📚 Complete Module Directory (Sequential: Basic $\rightarrow$ Advanced)
 
-All 37 modules are structured in logical learning phases with deep-dive technical explanations, ASCII diagrams, code snippets, trade-offs, and real failure scenarios.
+All 38 modules are structured in logical learning phases with deep-dive technical explanations, ASCII diagrams, code snippets, trade-offs, and real failure scenarios.
 
 ### 🔷 Phase 1: Core Java & Language Fundamentals (Basic to Intermediate)
 - **[00 Study Roadmap & Weekly Plan](00_Study_Roadmap.md)** — 6-Week Structured Prep Plan, Daily Targets & Competency Grid.
@@ -55,8 +55,9 @@ All 37 modules are structured in logical learning phases with deep-dive technica
 - **[33 Enterprise Security, OWASP Top 10 & Zero-Trust](33_Enterprise_Security_OWASP_Java.md)** — Insecure Deserialization, SSRF, SQLi, Vault secrets, mTLS Zero-Trust communication.
 - **[34 Build Tools, CI/CD & Deployment Strategies](34_Build_Tools_CI_CD_DevOps.md)** — Maven BOM dependency convergence, Blue-Green vs Canary deployments, Feature Toggles.
 - **[35 Engineering Leadership & Monolith Modernization](35_Engineering_Leadership_ADRs_Clean_Code.md)** — Authoring ADRs, Monolith modernization, Blameless 5 Whys RCA.
-- **[36 Spring AI & Generative AI Engineering](36_Spring_AI_Generative_AI_Guide.md)** — Spring AI architecture, ChatClient, RAG with Vector Stores, Tool / Function Calling.
-- **[37 Quick Revision Checklist & Cheat Sheet](37_Quick_Revision_Checklist.md)** — 1-Page Pre-Interview Cheat Sheet, Top 30 Spring Annotations, 15 Senior Gotchas.
+- **[36 Spring AI 2.0, MCP, RAG, Agents & Extensions](36_Spring_AI_Generative_AI_Guide.md)** — Spring AI 1.1/2.0 baseline, `ToolCallingAdvisor`, Modular RAG, `@McpTool`, Guardrails, Evaluation, Multi-Agent & Java 25+ extensions.
+- **[37 Quick Revision Checklist & Cheat Sheet](37_Quick_Revision_Checklist.md)** — 1-Page Pre-Interview Cheat Sheet, Top 30 Spring Annotations, 18 Senior Gotchas.
+- **[38 Modern Java 22 to 27 (Java 25 LTS)](38_Java_22_to_27_Latest_Features.md)** — Stream Gatherers, Flexible Constructors, Scoped Values, Structured Concurrency, Compact Object Headers, FFM API, HTTP/3, Post-Quantum TLS 1.3.
 
 ---
 

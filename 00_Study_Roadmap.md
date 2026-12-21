@@ -17,7 +17,7 @@ This roadmap is engineered to take you from core JVM & language mechanics throug
 |  🟧 WEEK 3: SOLID, Spring Core, Boot 3 Internals & Security (Modules 12 - 16)    |
 |  🟪 WEEK 4: Batch, JPA, Database Indexing & SQL Tuning (Modules 17 - 23)        |
 |  🟫 WEEK 5: Kafka, RabbitMQ, Microservices & Cloud (Modules 24 - 30)              |
-|  🟥 WEEK 6: System Design, Incidents, Leadership & AI (Modules 31 - 37)           |
+|  🟥 WEEK 6: System Design, Incidents, Leadership & AI (Modules 31 - 38)           |
 +-----------------------------------------------------------------------------------+
 ```
 
@@ -71,8 +71,9 @@ This roadmap is engineered to take you from core JVM & language mechanics throug
 - **[33 Enterprise Security & OWASP](33_Enterprise_Security_OWASP_Java.md)**: Insecure Deserialization, SSRF, SQLi, Vault secrets, mTLS.
 - **[34 Build Tools & CI/CD](34_Build_Tools_CI_CD_DevOps.md)**: Maven BOM dependency convergence, Blue-Green/Canary deployments, Feature Flags.
 - **[35 Engineering Leadership & ADRs](35_Engineering_Leadership_ADRs_Clean_Code.md)**: Writing ADRs, Monolith modernization, Blameless 5 Whys RCA.
-- **[36 Spring AI & Generative AI](36_Spring_AI_Generative_AI_Guide.md)**: ChatClient, RAG with Vector Stores, Tool / Function Calling.
-- **[37 Quick Revision Checklist](37_Quick_Revision_Checklist.md)**: 1-Page Pre-Interview Cheat Sheet, Top 30 Annotations, 15 Senior Gotchas.
+- **[36 Spring AI 2.0, Agents & Extensions](36_Spring_AI_Generative_AI_Guide.md)**: `ToolCallingAdvisor`, Modular RAG, `@McpTool`, Guardrails, Evaluation, Capstone extensions.
+- **[37 Quick Revision Checklist](37_Quick_Revision_Checklist.md)**: 1-Page Pre-Interview Cheat Sheet, Top 30 Annotations, 18 Senior Gotchas.
+- **[38 Java 22 to 27 (Java 25 LTS)](38_Java_22_to_27_Latest_Features.md)**: Stream Gatherers, Scoped Values, Flexible Constructors, Compact Object Headers, FFM, HTTP/3, Post-Quantum TLS 1.3.
 
 ---
 

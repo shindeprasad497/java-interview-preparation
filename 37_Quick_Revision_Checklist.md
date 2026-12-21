@@ -1,11 +1,11 @@
 # 37. Quick Revision Checklist, Master Annotations Guide & Cheat Sheet
 
-> **Navigation**: [Master Index](README.md) | [Previous: Spring AI Guide](36_Spring_AI_Generative_AI_Guide.md) | [Study Roadmap](00_Study_Roadmap.md)
+> **Navigation**: [Master Index](README.md) | [Previous: Java 22 to 27 Latest Features](38_Java_22_to_27_Latest_Features.md) | [Study Roadmap](00_Study_Roadmap.md)
 
 ---
 
 ## 📌 Chapter Overview
-The **Ultimate Master Reference & Pre-Interview Cheat Sheet**. Contains the complete **Master Encyclopedia of Spring & Java Annotations** (When to use, how to use, code snippets, special cases), core engineering formulas, and **15 rapid-fire senior gotchas**.
+The **Ultimate Master Reference & Pre-Interview Cheat Sheet**. Contains the complete **Master Encyclopedia of Spring & Java Annotations** (When to use, how to use, code snippets, special cases), core engineering formulas, and **18 rapid-fire senior gotchas**.
 
 ---
 
@@ -205,13 +205,13 @@ public class DocumentService {
 
 ---
 
-## 3. 15 Rapid-Fire Senior Interview Gotchas
+## 3. 18 Rapid-Fire Senior Interview Gotchas
 
 1. **Integer Cache Trap**: `Integer a = 100, b = 100; a == b` is `true`. `Integer x = 200, y = 200; x == y` is `false` (cached only from `-128` to `127`).
 2. **Spring AOP Self-Invocation**: Calling `this.methodB()` inside the same class **bypasses the AOP proxy**, so `@Transactional`, `@Cacheable`, and `@Async` silently fail.
 3. **`@Transactional` Rollback Default**: Rolls back **ONLY for Unchecked Exceptions (`RuntimeException`)**. Use `rollbackFor = Exception.class` for checked exceptions.
 4. **ThreadLocal Memory Leaks**: Thread pools reuse threads; `ThreadLocalMap` entries have strong value references that stay in memory forever unless `.remove()` is called in a `finally` block.
-5. **Virtual Thread Pinning**: Executing inside `synchronized` blocks pins OS carrier threads. Replace `synchronized` with `ReentrantLock`.
+5. **Virtual Thread Pinning**: In Java 21–23, executing inside `synchronized` blocks pins OS carrier threads (fix with `ReentrantLock`). **Java 24+ (JEP 491)** eliminates `synchronized` pinning (native/JNI calls can still pin).
 6. **Never Pool Virtual Threads**: Create a new virtual thread per task with `Executors.newVirtualThreadPerTaskExecutor()`.
 7. **Open Session in View (OSIV) Anti-Pattern**: Keeps DB connections open across the entire HTTP request rendering, exhausting `HikariCP` connection pools. Disable it (`spring.jpa.open-in-view=false`).
 8. **Leftmost Prefix Rule**: A composite index on `(A, B, C)` cannot be used for queries filtering *only* on `B` or `C`.
@@ -222,6 +222,9 @@ public class DocumentService {
 13. **Cache Penetration**: Protect against queries for non-existent keys with a **Bloom Filter**.
 14. **Java is Strictly Pass-by-Value**: Object references are copied by value; reassigning the reference does not change the caller's pointer.
 15. **`finally` Block Return Trap**: A `return` statement in a `finally` block will silently swallow any exception thrown in the `try` block.
+16. **`ScopedValue` > `ThreadLocal` (Java 25 LTS)**: `ScopedValue` (JEP 506) is immutable, lexically bounded, zero-leak, and O(1) shareable across `StructuredTaskScope` child threads.
+17. **Spring AI 2.0 Baseline & Tool Loop**: Spring AI 2.0 targets **Spring Boot 4 / Spring Framework 7 / Jackson 3 / JSpecify** and extracts recursive tool calling out of `ChatModel` into **`ToolCallingAdvisor`** inside the Advisor chain.
+18. **Java 25–27 Memory & Security Wins**: Enable `-XX:+UseCompactObjectHeaders` on Java 25 LTS (default in Java 27 via JEP 534) for 10–20% smaller heaps, and never expose `@McpTool` endpoints without tenant authorization checks and input guardrails (`SafeGuardAdvisor`).
 
 ---
 

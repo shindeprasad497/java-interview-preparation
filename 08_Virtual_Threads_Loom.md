@@ -66,12 +66,16 @@ When a Virtual Thread executes a blocking operation (e.g., `Socket.read()`, `Thr
 ```
 
 #### Diagnostic Flag:
-Run your JVM with the tracing flag to detect pinned threads in test environments:
+Run your JVM with the tracing flag to detect pinned threads in test environments (Java 21–23):
 ```bash
 -Djdk.tracePinnedThreads=full
 ```
 
-#### The Production Fix:
+> [!TIP]
+> **Major Update — Java 24+ (JEP 491: Synchronize Virtual Threads without Pinning)**:
+> Starting with **Java 24** (and included in **Java 25 LTS**), the JVM **eliminates virtual thread pinning for `synchronized` blocks and methods** in almost all cases. Legacy libraries using `synchronized` now unmount cleanly without rewriting to `ReentrantLock`. Native/JNI calls can still pin carrier threads — always mention **Java 21 vs. Java 24/25 LTS** in senior interviews!
+
+#### The Production Fix (Required on Java 21–23):
 Replace `synchronized` with **`ReentrantLock`** from `java.util.concurrent.locks`:
 
 ```java
@@ -109,7 +113,7 @@ public class ModernService {
    - *Fix*: Create a new virtual thread per task using `Executors.newVirtualThreadPerTaskExecutor()`.
 2. **Anti-Pattern 2: Storing Heavy Objects in `ThreadLocal`**:
    - If 1,000,000 virtual threads each store a 10KB object in `ThreadLocal`, heap memory consumes **10 GB**, causing `OutOfMemoryError: Java heap space`.
-   - *Fix*: Use immutable **`ScopedValue`** (Java 21).
+   - *Fix*: Use immutable **`ScopedValue`** (finalized in **Java 25 LTS — JEP 506**; see [38 Java 22 to 27 Latest Features](38_Java_22_to_27_Latest_Features.md)).
 3. **Anti-Pattern 3: Using Thread Pools for Concurrency Throttling**:
    - In legacy systems, bounded thread pools were used to limit database concurrency.
    - *Fix*: Use a **`Semaphore`** to throttle access to shared resources when running on virtual threads.

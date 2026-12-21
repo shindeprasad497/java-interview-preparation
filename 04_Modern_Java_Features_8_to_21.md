@@ -231,4 +231,7 @@ public class PaymentNotificationService {
 
 ---
 
+> [!TIP]
+> **Continue to Java 22–27 (Java 25 LTS)**: For Stream Gatherers (JEP 485), Flexible Constructor Bodies (JEP 513), Scoped Values (JEP 506), Module Imports (JEP 511), Compact Object Headers (JEP 519/534), FFM API (JEP 454), HTTP/3 (JEP 517), and Post-Quantum TLS 1.3 (JEP 527), see **[38 Java 22 to 27 Latest Features](38_Java_22_to_27_Latest_Features.md)**.
+
 > **Next Chapter**: [05 Java I/O, NIO & Netty Architecture](05_Java_IO_NIO_Netty.md)
