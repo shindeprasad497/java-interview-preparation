@@ -27,6 +27,8 @@ The **1-page master cheat sheet** spanning all **12 sections (262 topics)**. For
 
 ## 1. Master Encyclopedia of Spring & Java Annotations
 
+> **Full 70+ Annotation Guide (with code, gotchas, analogies & use cases):** [spring-ecosystem/08_Complete_Spring_Boot_Annotations_Guide.md](spring-ecosystem/08_Complete_Spring_Boot_Annotations_Guide.md)
+
 ```
 +-----------------------------------------------------------------------------------+
 |                        SPRING ANNOTATIONS TAXONOMY                                |

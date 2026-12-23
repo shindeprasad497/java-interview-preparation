@@ -53,6 +53,7 @@ All 40 modules are structured in logical learning phases with deep-dive technica
 - **[03 Microservices Architecture & DDD](distributed-systems/03_Microservices_DDD_Architecture.md)** — Tactical DDD (Aggregates, Value Objects), CQRS/Event Sourcing, Strangler Fig migration.
 - **[04 Distributed Transactions: Saga & Outbox](distributed-systems/04_Distributed_Transactions_Saga_Outbox.md)** — Saga Orchestration vs Choreography, Transactional Outbox + Debezium CDC, Redisson locks.
 - **[07 Spring Cloud Gateway & Resilience4j](spring-ecosystem/07_Spring_Cloud_Gateway_Resilience.md)** — Gateway custom filters, Resilience4j (Circuit Breakers, Rate Limiters, Bulkheads).
+- **[08 Complete Spring & Spring Boot Annotations Guide (70+)](spring-ecosystem/08_Complete_Spring_Boot_Annotations_Guide.md)** — IoC, DI, Boot Auto-Config, Web/REST, Validation, JPA/Tx, Cache, Async/Events, Security, Testing, Spring AI/MCP & Boot 4 JSpecify.
 - **[01 Observability, Tracing & Integration Testing](devops-security/01_Observability_Tracing_Testing.md)** — OpenTelemetry distributed tracing, MDC logging, Testcontainers with PostgreSQL/Kafka.
 - **[02 Cloud-Native Deployments: Docker & Kubernetes](devops-security/02_Cloud_Docker_Kubernetes.md)** — Multi-stage Docker, Spring Boot LayerTools, K8s Liveness/Readiness probes, graceful shutdown.
 

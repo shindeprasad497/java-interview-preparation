@@ -2,7 +2,7 @@
 
 > **Navigation**: [Section Index](README.md) | [Master Index](../README.md) | [Master Quick Revision](../QUICK_REVISION.md)
 
-Fast pre-interview revision card distilled from all **7 guides** in spring-ecosystem/ — one-line analogies, real-world use cases, and senior gotchas.
+Fast pre-interview revision card distilled from all **8 guides** in spring-ecosystem/ — one-line analogies, real-world use cases, and senior gotchas.
 
 ## 📑 Files in This Section
 - [01. Spring Core, IoC Container, AOP Internals & Custom Annotations](01_Spring_Core_IoC_AOP_Internals.md)
@@ -81,3 +81,7 @@ Fast pre-interview revision card distilled from all **7 guides** in spring-ecosy
 | **Q2. Detail the Core Load Balancing Algorithms & Consistent Hashing.** | Imagine a host at a busy restaurant deciding which table to send guests to, either taking them one-by-one in order or picking the server who has the least work to do. Consistent hashing is like assigning specific sections to waiters so they always handle the same regular customers. | Netflix uses these techniques to spread millions of movie streaming requests across thousands of servers so no single machine gets overloaded. |
 | **Q3. How do you configure Spring Cloud Gateway `RequestRateLimiter`?** | This is like a nightclub bouncer who only lets a certain number of people through the door every minute to prevent the venue from getting overcrowded. It ensures everyone inside has a smooth experience. | Public APIs use rate limiting to prevent a single user from spamming requests and crashing the system during an Amazon flash sale. |
 | **Q4. Production Resilience4j Configuration (`application.yml`).** | This acts like a fuse in your house that flips off if the electrical current gets too high to prevent a fire. If a service starts failing or slowing down, the circuit breaks to let the system cool down before trying again. | In food delivery apps like Swiggy or Zomato, if the payment gateway is failing, the circuit breaker stops sending requests there so the app remains responsive for other tasks like browsing menus. |
+
+## 08. Complete Spring & Spring Boot Annotations Guide (70+ Annotations)
+
+See the full 10-category guide (IoC, DI, Auto-Config, Web/REST, Validation, JPA/Tx, Cache, Async/Events, Security, Testing, Spring AI/MCP & Boot 4 JSpecify) in [08_Complete_Spring_Boot_Annotations_Guide.md](08_Complete_Spring_Boot_Annotations_Guide.md).

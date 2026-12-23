@@ -10,5 +10,6 @@
 5. **[05 Spring Batch & ETL Processing](05_Spring_Batch_ETL_Processing.md)**
 6. **[06 Spring Modulith & Events](06_Spring_Modulith_Events.md)**
 7. **[07 Spring Cloud Gateway & Resilience4j](07_Spring_Cloud_Gateway_Resilience.md)**
+8. **[08 Complete Spring & Spring Boot Annotations Guide (70+)](08_Complete_Spring_Boot_Annotations_Guide.md)**
 
 *(See also **[`spring-boot-4/`](../spring-boot-4/README.md)** for Spring Boot 4 / Framework 7 / AOT / GraalVM!)*
