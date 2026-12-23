@@ -1,6 +1,6 @@
 # Java & Spring Boot Senior Engineering Interview Master Guide (8+ Years Experience)
 
-Welcome to the comprehensive, production-grade **Java & Spring Boot Technical Interview Knowledge Base**. This repository is engineered for **Software Engineers, Senior Developers, Tech Leads, and Architects (8+ Years of Experience)** preparing for senior coding assessments, deep JVM/concurrency rounds, and system design interviews.
+Welcome to the comprehensive, production-grade **Java & Spring Boot Technical Interview Knowledge Base**. Every topic includes **deep technical internals**, diagrams, code snippets, **💡 Simple Explanations (everyday analogies)**, and **🌍 Real-World Use Cases** — organized into **12 modular folders** for easy reading and daily `@dev.vibecoder-ai` Shorts/Reels automation.
 
 ---
 
