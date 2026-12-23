@@ -30,6 +30,10 @@ This module explores **Spring Modulith**, modular monolith domain architectures,
 2. **Event-Driven Decoupling**: Modules communicate via published domain events rather than direct bean autowiring.
 3. **Durable In-Process Event Publication Registry**: Guarantees that internal events are not lost even if the application restarts during event processing.
 
+> **💡 Simple Explanation:** Think of it like an office building where different departments like HR and Finance work on separate floors and talk only through a front desk memo rather than shouting across cubicles, making sure nobody breaks company privacy rules.
+>
+> **🌍 Real-World Use Case:** When building a large Swiggy-like app, it prevents the restaurant module from directly tampering with the delivery module database tables.
+
 ---
 
 ## 2. Architectural Verification in Unit Tests
@@ -99,6 +103,10 @@ public class OrderNotificationListener {
 ```
 
 ---
+
+> **💡 Simple Explanation:** It is like mailing a movie ticket before your payment card actually gets charged, so if the bank declines your payment, you still wrongly get the ticket. Using transaction event listeners is like waiting for the bank receipt to print first before dropping the ticket in the mail slot.
+>
+> **🌍 Real-World Use Case:** In an Amazon flash sale, this ensures an order confirmation email is sent to the customer only after the payment transaction is successfully saved in the database.
 
 > **Next Chapter**: [19 Hibernate & Spring Data JPA Internals](../databases-caching/19_Hibernate_JPA_Internals.md)
 

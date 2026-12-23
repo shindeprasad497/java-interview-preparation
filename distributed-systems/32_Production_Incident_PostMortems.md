@@ -61,6 +61,10 @@ public class LoanService {
 }
 ```
 
+> **💡 Simple Explanation:** Imagine a waiter who takes your order, goes to the kitchen to tell the chef, but then stands there holding the kitchen door open while waiting for a phone call outside. No one else can get their food because the door is blocked, even though the kitchen is empty and ready to work.
+>
+> **🌍 Real-World Use Case:** In banking apps, this happens when a server locks a database connection while waiting for a slow external API response, causing all other incoming customer requests to time out.
+
 ---
 
 ## Incident 2: 100% CPU Spike & Thread Dump Diagnosis
@@ -94,6 +98,10 @@ grep -A 20 "nid=0x11f6" threads.tdump
 - **Root Cause**: Catastrophic Backtracking in a complex regular expression (`(a+)+$`) spinning in an exponential CPU loop.
 
 ---
+
+> **💡 Simple Explanation:** Think of this like a person stuck in a never-ending loop trying to solve a complex puzzle that is impossible to finish, with their brain running at max speed the entire time. Because they are working so hard on the broken puzzle, they cannot perform any other tasks like taking orders or answering questions.
+>
+> **🌍 Real-World Use Case:** This often occurs in web applications when a poorly written regular expression processes a specific input, causing the server to freeze up while trying to calculate the matching pattern indefinitely.
 
 > **Next Chapter**: [33 Enterprise Security, OWASP Top 10 for Java & Zero-Trust](../devops-security/33_Enterprise_Security_OWASP_Java.md)
 

@@ -85,6 +85,10 @@ public class UserBatchConfig {
 }
 ```
 
+> **💡 Simple Explanation:** Imagine packing groceries into shopping bags in small groups of 10 instead of trying to carry a million items at once. If bag number 5 rips, you only repack that single bag instead of throwing away your entire cart.
+>
+> **🌍 Real-World Use Case:** A banking app processing nightly interest calculations for millions of accounts in batches of 500 to prevent server crashes.
+
 ---
 
 ## 3. High-Throughput Scaling: Partitioned Steps
@@ -116,6 +120,10 @@ public TaskExecutor batchTaskExecutor() {
 ```
 
 ---
+
+> **💡 Simple Explanation:** Instead of having a single billing clerk handle a massive pile of invoices, you split the pile into 8 equal stacks and hand them to 8 different clerks working at the same time.
+>
+> **🌍 Real-World Use Case:** An e-commerce platform like Amazon generating monthly invoice statements for millions of users simultaneously using multiple worker threads.
 
 > **Next Chapter**: [18 Spring Modulith & Event-Driven Architecture](18_Spring_Modulith_Events.md)
 

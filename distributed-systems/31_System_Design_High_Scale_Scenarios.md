@@ -56,6 +56,10 @@ else
 end
 ```
 
+> **💡 Simple Explanation:** Think of this as managing a line at a bank teller. Token bucket lets a few people skip ahead if they have a ticket, while a leaky bucket forces everyone to move at a slow, steady walking pace regardless of the crowd size.
+>
+> **🌍 Real-World Use Case:** API Gateways like Stripe or AWS use these algorithms to ensure one user doesn't overwhelm the system with too many requests at once.
+
 ---
 
 ## 2. Case Study 1: Flash Sale & Ticket Booking (Anti-Overselling Architecture)
@@ -104,6 +108,10 @@ else
 end
 ```
 
+> **💡 Simple Explanation:** Instead of checking a master ledger every time a customer buys an item, we use a fast-access sticky note at the front door to quickly see if we still have stock, ensuring we don't accidentally sell more than we have.
+>
+> **🌍 Real-World Use Case:** During Amazon's Big Billion Day sales, Redis is used as this 'sticky note' to instantly verify stock availability before allowing a transaction to proceed.
+
 ---
 
 ## 3. Case Study 2: Distributed Delayed Task Scheduler (Redis `ZSET`)
@@ -128,6 +136,10 @@ end
 2. **Execution Worker**: Worker pods periodically query `ZRANGEBYSCORE delayed_tasks 0 <current_timestamp> LIMIT 0 10`.
 3. **Claiming**: Workers use an atomic Lua script with `ZREM` to guarantee only one worker claims and processes the task.
 
+> **💡 Simple Explanation:** Imagine a digital alarm clock where you stick notes on a rotating wheel based on the time they need to go off. The workers only check the notes due right now, rather than constantly scanning a giant book of all future appointments.
+>
+> **🌍 Real-World Use Case:** A food delivery app like Zomato uses this to trigger a 'Your order is ready' notification exactly 30 minutes after your order is processed.
+
 ---
 
 ## 4. Case Study 3: Payment Gateway Integration & Idempotency Key Engine
@@ -151,6 +163,10 @@ end
       v                  v
 Return Cached Response  Return HTTP 409 Conflict ("Processing in progress")
 ```
+
+> **💡 Simple Explanation:** Think of this like giving a unique tracking number to a package; even if the delivery truck gets lost and tries to drop off the same package twice, the receiver checks the number and ignores the duplicate to ensure you are charged only once.
+>
+> **🌍 Real-World Use Case:** When you pay via UPI or credit card, the app sends a unique key so that even if your internet disconnects during the transaction, the bank knows not to process the same payment twice.
 
 ---
 

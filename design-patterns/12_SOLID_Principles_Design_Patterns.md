@@ -71,6 +71,10 @@ public class OrderService {
 }
 ```
 
+> **💡 Simple Explanation:** Think of it like a restaurant team where the chef cooks, the waiter serves, and the cashier handles bills. If one person tries to do everything, mistakes happen and fixing things becomes messy.
+>
+> **🌍 Real-World Use Case:** In a Zomato backend order flow, separate classes handle payment processing, database updates, and push notifications independently.
+
 ---
 
 ### 2. Open/Closed Principle (OCP)
@@ -119,6 +123,10 @@ public class PaymentDispatcherService {
 ```
 *(Adding ApplePay requires creating a new class `ApplePayStrategy` with `@Component`. Existing classes are never modified!)*
 
+> **💡 Simple Explanation:** Imagine a wall power socket that is closed to tinkering inside, but open to plugging in any new appliance like a lamp or charger through a standard adapter.
+>
+> **🌍 Real-World Use Case:** An e-commerce checkout system supports new payment methods like Apple Pay or Google Pay just by adding a new strategy class without editing core checkout code.
+
 ---
 
 ### 3. Liskov Substitution Principle (LSP)
@@ -166,6 +174,10 @@ public class FixedTermDepositAccount implements Account {
 }
 ```
 
+> **💡 Simple Explanation:** If you buy a toy robot advertised to walk, substituting it with an advanced model should still let it walk without suddenly breaking or throwing an unexpected error.
+>
+> **🌍 Real-World Use Case:** A banking application processes standard withdrawals seamlessly whether the customer uses a savings account or a checking account behind the interface.
+
 ---
 
 ### 4. Interface Segregation Principle (ISP)
@@ -197,6 +209,10 @@ public class SeniorSoftwareEngineer implements CodeWriter, CodeReviewer, Archite
     @Override public void designArchitecture() { /* ... */ }
 }
 ```
+
+> **💡 Simple Explanation:** Instead of giving a universal remote control with buttons for every gadget in the house, you give users small remotes that only control the specific device they need.
+>
+> **🌍 Real-World Use Case:** A food delivery app worker profile separates delivery drivers from customer support agents so they only implement methods relevant to their daily tasks.
 
 ---
 
@@ -240,6 +256,10 @@ public class OrderNotificationService {
     }
 }
 ```
+
+> **💡 Simple Explanation:** Think of a lamp plugging into a wall socket instead of having its wires permanently soldered into the power plant; you can easily switch power companies anytime.
+>
+> **🌍 Real-World Use Case:** A notification service in a Spring Boot application plugs in either SendGrid or Twilio dynamically via an interface without changing the core business logic.
 
 ---
 

@@ -45,6 +45,10 @@ This module explores **Distributed Transactions** in microservices, comparing **
 | **Compensating Actions**| Orchestrator triggers explicit rollbacks | Services listen for failure events and rollback |
 | **Recommended For** | **Complex multi-step enterprise workflows** | Simple 2–3 step workflows |
 
+> **💡 Simple Explanation:** Saga Orchestration is like a restaurant head waiter who tells each chef and waiter exactly what to do next, while Saga Choreography is like a jazz band where musicians listen to each other and play their parts without a conductor.
+>
+> **🌍 Real-World Use Case:** On Swiggy, an orchestrator coordinates the entire food delivery workflow from restaurant acceptance to delivery partner assignment, ensuring everything happens in the right order.
+
 ---
 
 ## 2. The Dual-Write Problem & Transactional Outbox Pattern
@@ -77,6 +81,10 @@ This module explores **Distributed Transactions** in microservices, comparing **
   1. Write the business entity (`orders`) AND the event payload (`outbox_table`) inside the **same local ACID database transaction**.
   2. A Change Data Capture tool (**Debezium CDC**) tails the database transaction write-ahead log (**WAL** in Postgres / **binlog** in MySQL).
   3. Debezium automatically captures committed outbox records and streams them into Apache Kafka with **Guaranteed At-Least-Once Delivery**.
+
+> **💡 Simple Explanation:** Imagine writing a letter and putting it in your home mailbox at the exact same time you record a payment in your ledger, so you never forget to mail it even if your computer crashes right after.
+>
+> **🌍 Real-World Use Case:** In UPI payment apps, when money is deducted from your bank and an SMS notification needs to be sent, the outbox pattern ensures the alert is never lost even if the notification server crashes.
 
 ---
 
