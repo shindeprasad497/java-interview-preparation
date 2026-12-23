@@ -70,6 +70,12 @@ All 40 modules are structured in logical learning phases with deep-dive technica
   - [05 Graphs, Shortest Paths & Union-Find Internals](dsa/05_Graphs_ShortestPaths_UnionFind_Internals.md) — Matrix vs List, BFS/DFS, Kahn's Topological Sort, Dijkstra vs Bellman-Ford vs A*, DSU.
   - [06 Searching, Sorting, DP & Greedy Internals](dsa/06_DynamicProgramming_Greedy_Searching_Sorting_Internals.md) — Binary Search, Dual-Pivot QuickSort vs TimSort, Radix/Counting Sort, DP vs Greedy.
 
+### 🔷 Modular Topic Folders (Extensible Deep Dives)
+- **[System Design Internals (`system-design/`)](system-design/README.md)** — [Rate Limiters & ID Generators](system-design/01_Rate_Limiters_ID_Generators_Internals.md) · [Partitioning, Replication & Quorums](system-design/02_Partitioning_Replication_Quorums.md) · [API Protocols, Load Balancers & CDN](system-design/03_API_Protocols_LoadBalancers_CDN.md)
+- **[Spring Boot 4 & Framework 7 (`spring-boot-4/`)](spring-boot-4/README.md)** — [Boot 3 → 4 & JSpecify Migration](spring-boot-4/01_Boot_4_Framework_7_Migration.md) · [AOT, GraalVM Native & HTTP Clients](spring-boot-4/02_AOT_GraalVM_Native_and_HTTP_Clients.md)
+- **[AI Engineering (`ai-engineering/`)](ai-engineering/README.md)** — [Vector DBs, HNSW & Chunking](ai-engineering/01_Vector_Databases_HNSW_and_Chunking.md) · [MCP Wire Flow, A2A & Context Engineering](ai-engineering/02_MCP_A2A_and_Context_Engineering.md)
+- **[Networking & Linux OS (`networking-os/`)](networking-os/README.md)** — [TCP, HTTP/3 (QUIC) & TLS 1.3](networking-os/01_TCP_HTTP3_QUIC_and_TLS13.md) · [Linux Internals for Java Devs](networking-os/02_Linux_Internals_for_Java_Devs.md)
+
 ---
 
 ## 📌 Topic Matrix by Seniority Level
