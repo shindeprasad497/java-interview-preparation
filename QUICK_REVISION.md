@@ -1,11 +1,27 @@
-# 37. Quick Revision Checklist, Master Annotations Guide & Cheat Sheet
+# Master Quick Revision Checklist & Pre-Interview Cheat Sheet
 
-> **Navigation**: [Master Index](README.md) | [Previous: Tricky Java Spot-the-Bug Challenges](core-java/07_Tricky_Java_Spot_The_Bug_Challenges.md) | [Study Roadmap](STUDY_ROADMAP.md)
+> **Navigation**: [Master Index](README.md) | [Study Roadmap](STUDY_ROADMAP.md)
+
+The **1-page master cheat sheet** spanning all **12 sections (262 topics)**. For topic-by-topic tables with **💡 Simple Explanations** and **🌍 Real-World Use Cases**, jump straight to the per-section revision cards below!
 
 ---
 
-## 📌 Chapter Overview
-The **Ultimate Master Reference & Pre-Interview Cheat Sheet**. Contains the complete **Master Encyclopedia of Spring & Java Annotations** (When to use, how to use, code snippets, special cases), core engineering formulas, and **18 rapid-fire senior gotchas**.
+## ⚡ Per-Section Quick Revision Cheat Sheets (All 12 Folders)
+
+| Section | Cheat Sheet | Focus |
+| :--- | :--- | :--- |
+| **Core Java (8 → 27)** | [core-java/QUICK_REVISION.md](core-java/QUICK_REVISION.md) | Basics, Collections, Java 21–27, Spot-the-Bug |
+| **Concurrency & JVM** | [concurrency-jvm/QUICK_REVISION.md](concurrency-jvm/QUICK_REVISION.md) | JMM, Executors, Virtual Threads, GC, Dumps |
+| **DSA Internals & Coding** | [dsa/QUICK_REVISION.md](dsa/QUICK_REVISION.md) | Hashing, Trees, B+Tree, Heaps, Graphs, Sorting, DP |
+| **Design Patterns & Leadership** | [design-patterns/QUICK_REVISION.md](design-patterns/QUICK_REVISION.md) | SOLID, GoF in Spring, ADRs, Modernization |
+| **Spring Ecosystem** | [spring-ecosystem/QUICK_REVISION.md](spring-ecosystem/QUICK_REVISION.md) | IoC/AOP, Boot 3, Web, Security 6, Batch, Modulith, Gateway |
+| **Spring Boot 4** | [spring-boot-4/QUICK_REVISION.md](spring-boot-4/QUICK_REVISION.md) | Boot 4 / Framework 7, Jackson 3, JSpecify, AOT/GraalVM |
+| **Databases & Caching** | [databases-caching/QUICK_REVISION.md](databases-caching/QUICK_REVISION.md) | JPA/Hibernate, SQL Tuning, Locking, Flyway, Redis |
+| **Distributed Systems** | [distributed-systems/QUICK_REVISION.md](distributed-systems/QUICK_REVISION.md) | Kafka, RabbitMQ, DDD, Saga/Outbox, Scale, Incidents |
+| **System Design Blocks** | [system-design/QUICK_REVISION.md](system-design/QUICK_REVISION.md) | Rate Limiters, UUID v7/Snowflake, Quorums, Protocols, CDN |
+| **DevOps & Security** | [devops-security/QUICK_REVISION.md](devops-security/QUICK_REVISION.md) | Observability, Docker/K8s, OWASP, CI/CD |
+| **Networking & Linux OS** | [networking-os/QUICK_REVISION.md](networking-os/QUICK_REVISION.md) | TCP, HTTP/3 (QUIC), TLS 1.3, `epoll`, zero-copy, cgroups |
+| **AI Engineering** | [ai-engineering/QUICK_REVISION.md](ai-engineering/QUICK_REVISION.md) | Spring AI 2.0, Agentic AI, HNSW Vector DBs, MCP/A2A |
 
 ---
 
@@ -15,237 +31,92 @@ The **Ultimate Master Reference & Pre-Interview Cheat Sheet**. Contains the comp
 +-----------------------------------------------------------------------------------+
 |                        SPRING ANNOTATIONS TAXONOMY                                |
 +-----------------------------------------------------------------------------------+
-| 1. Core DI & IoC:     @Component, @Bean, @Primary, @Qualifier, @Lazy, @Order...   |
-| 2. Web & REST:        @RestController, @PathVariable, @RequestParam, @RequestBody |
-| 3. Validation:        @Valid, @Validated, @NotNull, @NotBlank, @Size...           |
-| 4. Caching:           @Cacheable, @CachePut, @CacheEvict, @Caching, @CacheConfig  |
-| 5. Transactions & JPA:@Transactional, @Query, @EntityGraph, @Lock, @Version       |
-| 6. Async & Schedules: @Async, @Scheduled, @EnableAsync, @EnableScheduling         |
-| 7. Security:          @PreAuthorize, @PostAuthorize, @AuthenticationPrincipal     |
-| 8. Testing:           @SpringBootTest, @WebMvcTest, @DataJpaTest, @MockBean       |
+| 1. Core DI & IoC     : @Component, @Bean, @Primary, @Qualifier, @Lazy, @Order     |
+| 2. Web & REST        : @RestController, @PathVariable, @RequestParam, @HttpExchange|
+| 3. Validation        : @Valid, @Validated, @NotNull, @NotBlank, @Size             |
+| 4. Caching           : @Cacheable, @CachePut, @CacheEvict, @Caching, @CacheConfig |
+| 5. Transactions & JPA: @Transactional, @Query, @EntityGraph, @Lock, @Version      |
+| 6. Async & Schedules : @Async, @Scheduled, @EnableAsync, @EnableScheduling        |
+| 7. Security          : @PreAuthorize, @PostAuthorize, @AuthenticationPrincipal    |
+| 8. Spring AI & MCP   : @Tool, @McpTool, @McpToolParam, @McpResource, @McpPrompt   |
+| 9. Null-Safety (Boot4): @NullMarked, @Nullable (JSpecify)                         |
 +-----------------------------------------------------------------------------------+
 ```
 
----
-
-### 🔷 Group 1: Core Spring IoC, Bean Wiring & Lifecycle
-
-#### 1. `@Primary` vs. `@Qualifier`
-- **`@Primary`**: Indicates that when multiple beans of the same type exist, this bean should be given **default priority**:
-  ```java
-  @Component
-  @Primary
-  public class DefaultPaymentGateway implements PaymentGateway {}
-  ```
-- **`@Qualifier("beanName")`**: Overrides `@Primary` by explicitly specifying the exact bean name to inject at the injection point:
-  ```java
-  @Service
-  public class OrderService {
-      // Injects PayPalGateway even if DefaultPaymentGateway is marked @Primary!
-      public OrderService(@Qualifier("payPalPaymentGateway") PaymentGateway gateway) {}
-  }
-  ```
-
-#### 2. `@Order` vs. `@Priority`
-- **When to use**: Controls the execution order of **AOP Aspects**, **Filter Chains**, **Spring Event Listeners**, or beans injected into a `List<T>`.
-- **Rule**: Lower values have higher priority (e.g., `@Order(1)` runs before `@Order(100)`).
-  ```java
-  @Component
-  @Order(1) // Runs first in the filter chain
-  public class SecurityHeaderFilter implements Filter {}
-  ```
-
-#### 3. `@Lazy`
-- **When to use**: Delays bean initialization until it is first requested (rather than at application startup), or resolves **AOP Self-Invocation / Circular Dependencies**:
-  ```java
-  @Service
-  public class ReportService {
-      @Autowired @Lazy private ReportService self; // Solves AOP self-invocation!
-  }
-  ```
-
-#### 4. `@DependsOn`
-- **When to use**: Forces Spring to initialize a specific bean *before* the annotated bean, even if there is no direct dependency between them (e.g., initializing Database Seeders before Cache Warmers):
-  ```java
-  @Component
-  @DependsOn("databaseMigrationRunner")
-  public class CacheWarmer {}
-  ```
-
-#### 5. `@Scope`
-- **Options**: `singleton` (default), `prototype` (new instance per injection), `request` (per HTTP request), `session` (per HTTP session), `application` (per ServletContext).
-  ```java
-  @Bean
-  @Scope(ConfigurableBeanFactory.SCOPE_PROTOTYPE)
-  public CryptoTokenGenerator tokenGenerator() { return new CryptoTokenGenerator(); }
-  ```
-
-> **💡 Simple Explanation:** Think of Spring IoC annotations like setting up a smart office — `@Primary` picks the default supplier, `@Qualifier` orders from a specific brand, `@Lazy` waits until you actually need the item, and `@Scope` decides whether everyone shares one printer or gets their own.
->
-> **🌍 Real-World Use Case:** In a payment gateway app like Razorpay/Stripe integration, `@Primary` selects the default card processor while `@Qualifier("upiGateway")` routes UPI transactions explicitly.
-
----
-
-### 🔷 Group 2: Spring Cache Abstraction
-
-| Annotation | Mechanism | Real-World Code Example |
+### 🔷 Core IoC, Cache, REST, JPA & Security (At a Glance)
+| Group | Key Annotations | Remember This! |
 | :--- | :--- | :--- |
-| **`@EnableCaching`** | Enables Spring AOP cache proxy post-processor | `@Configuration @EnableCaching public class CacheConfig {}` |
-| **`@Cacheable`** | Checks cache; skips method execution on cache HIT | `@Cacheable(value = "users", key = "#id", unless = "#result == null")` |
-| **`@CachePut`** | Always executes method AND updates cache entry with result | `@CachePut(value = "users", key = "#result.id") public UserDto update(...)` |
-| **`@CacheEvict`** | Deletes matching key or flushes entire cache | `@CacheEvict(value = "users", key = "#id", allEntries = false)` |
-| **`@Caching`** | Combines multiple cache operations | `@Caching(evict = { @CacheEvict("users", key="#id"), @CacheEvict("summaries", allEntries=true) })`|
-| **`@CacheConfig`** | Class-level default cache configurations | `@Service @CacheConfig(cacheNames = "orders") public class OrderService {}` |
+| **IoC / DI** | `@Primary`, `@Qualifier`, `@Lazy`, `@DependsOn`, `@Scope` | `@Qualifier` overrides `@Primary`; lower `@Order` runs first; `@Lazy` breaks circular deps |
+| **Cache** | `@Cacheable`, `@CachePut`, `@CacheEvict`, `@Caching` | `@Cacheable` skips method on HIT; `@CachePut` always runs & refreshes |
+| **REST** | `@PathVariable`, `@RequestParam`, `@RequestHeader`, `@RequestBody`, `@Valid` | Return RFC 7807 `ProblemDetail` for consistent API errors |
+| **JPA / Tx** | `@Transactional`, `@Modifying`, `@EntityGraph`, `@Lock`, `@Version` | Default rollback = unchecked only; use `rollbackFor = Exception.class` |
+| **Async / Sec** | `@Async`, `@Scheduled`, `@PreAuthorize`, `@AuthenticationPrincipal` | Self-invocation (`this.method()`) bypasses Spring AOP proxies! |
+| **AI / Boot 4** | `@Tool`, `@McpTool`, `@NullMarked`, `@Nullable` | Enforce RBAC/tenant checks inside `@McpTool` Java code — never trust prompts alone |
 
-> **💡 Simple Explanation:** Spring Cache annotations act like a kitchen sticky-note board — `@Cacheable` reads the existing note first, `@CachePut` cooks fresh and updates the note, and `@CacheEvict` tears down stale notes when ingredients change.
+> **💡 Simple Explanation:** Think of Spring annotations as traffic signs around your code — they tell Spring *who goes first* (`@Order`), *who shares a lane* (`@Scope`), *when to reuse cached shortcuts* (`@Cacheable`), and *when to check a security badge* (`@PreAuthorize`).
 >
-> **🌍 Real-World Use Case:** E-commerce product catalogs (Amazon/Flipkart) cache hot product pages with `@Cacheable`, update them on price edits with `@CachePut`, and clear them on out-of-stock events with `@CacheEvict`.
+> **🌍 Real-World Use Case:** Payment and e-commerce backends (UPI/Razorpay/Amazon) combine `@Qualifier`, `@Transactional`, `@Version`, `@Cacheable`, and `@PreAuthorize` on every critical checkout endpoint.
 
 ---
 
-### 🔷 Group 3: Spring MVC & REST Web
-
-```java
-@RestController
-@RequestMapping("/api/v1/users")
-@CrossOrigin(origins = "https://app.example.com")
-public class UserController {
-
-    // 1. @PathVariable: Binds URL template variable (/users/{id})
-    // 2. @RequestHeader: Binds incoming HTTP header
-    @GetMapping("/{id}")
-    public ResponseEntity<UserDto> getUser(
-            @PathVariable("id") Long id,
-            @RequestHeader("X-Tenant-Id") String tenantId) {
-        return ResponseEntity.ok(userService.findById(id, tenantId));
-    }
-
-    // 3. @RequestParam: Binds query parameters (?page=0&size=10)
-    @GetMapping
-    public List<UserDto> listUsers(
-            @RequestParam(name = "page", defaultValue = "0") int page,
-            @RequestParam(name = "size", defaultValue = "20") int size) {
-        return userService.findAll(page, size);
-    }
-
-    // 4. @RequestBody: Jackson deserializes HTTP JSON body into DTO + @Valid validates JSR-380 rules
-    // 5. @ResponseStatus: Sets default HTTP response code on method return
-    @PostMapping
-    @ResponseStatus(HttpStatus.CREATED)
-    public UserDto createUser(@Valid @RequestBody CreateUserRequest req) {
-        return userService.create(req);
-    }
-}
-```
-
-> **💡 Simple Explanation:** REST controller annotations work like a hotel front desk — `@PathVariable` is your room number on the door, `@RequestParam` is an optional request like extra pillows, `@RequestHeader` is your VIP pass, and `@RequestBody` is the filled check-in form.
->
-> **🌍 Real-World Use Case:** Food delivery APIs (Swiggy/Zomato) take `GET /restaurants/{id}?vegOnly=true` with tenant headers and validate incoming `POST /orders` JSON payloads automatically using `@Valid`.
-
----
-
-### 🔷 Group 4: Spring Data JPA & Persistence
-
-| Annotation | Purpose | Example |
-| :--- | :--- | :--- |
-| **`@Transactional`** | Declarative boundary with propagation and isolation | `@Transactional(propagation = Propagation.REQUIRES_NEW, rollbackFor = Exception.class)` |
-| **`@Query` + `@Modifying`** | Custom DML updates/deletes in Spring Data JPA | `@Modifying @Query("UPDATE User u SET u.active = false WHERE u.id = :id") void deactivate(@Param("id") Long id);` |
-| **`@EntityGraph`** | Overrides FetchType to perform eager SQL `JOIN FETCH` | `@EntityGraph(attributePaths = {"orders", "addresses"}) Optional<User> findById(Long id);` |
-| **`@Lock`** | Pessimistic locking (`SELECT ... FOR UPDATE`) | `@Lock(LockModeType.PESSIMISTIC_WRITE) Optional<Account> findByIdForUpdate(Long id);` |
-| **`@Version`** | Optimistic concurrency locking via version column | `@Version private Long version;` |
-| **`@Transient`** | Ignores field during ORM database persistence | `@Transient private String temporaryToken;` |
-
-> **💡 Simple Explanation:** JPA annotations act like a strict librarian for your database — `@Transactional` ensures all ledger entries succeed or fail together, `@Version` stops two people from overwriting the same page, and `@EntityGraph` grabs related folders in one trip instead of ten.
->
-> **🌍 Real-World Use Case:** Banking apps rely on `@Transactional` + `@Lock` for safe balance transfers, `@Version` to prevent double-booking seats on BookMyShow, and `@EntityGraph` to load orders with items without N+1 slowdowns.
-
----
-
-### 🔷 Group 5: Async, Scheduling & Security
-
-#### 1. `@Async` & `@Scheduled`:
-```java
-@Configuration
-@EnableAsync
-@EnableScheduling
-public class AsyncConfig {
-
-    // Runs on background ThreadPoolExecutor thread
-    @Async("customTaskExecutor")
-    public CompletableFuture<String> generatePdfReport(Long reportId) {
-        return CompletableFuture.completedFuture("PDF_GENERATED");
-    }
-
-    // Cron job: Runs at 02:00 AM every night
-    @Scheduled(cron = "0 0 2 * * *")
-    public void cleanupOldTempFiles() {
-        // Cleanup logic
-    }
-}
-```
-
-#### 2. Spring Security Method Annotations:
-```java
-@Service
-public class DocumentService {
-
-    // Evaluates SpEL before method execution; allows only ADMIN or document owner
-    @PreAuthorize("hasRole('ADMIN') or #ownerId == authentication.principal.username")
-    public Document getDocument(Long docId, String ownerId) {
-        return documentRepo.findById(docId).orElseThrow();
-    }
-
-    // Injects authenticated user principal directly into method parameter
-    public void updateProfile(@AuthenticationPrincipal CustomUserDetails userDetails) {
-        String currentUserId = userDetails.getId();
-    }
-}
-```
-
-> **💡 Simple Explanation:** Think of `@Async` as handing heavy laundry to a helper so you stay free, `@Scheduled` as a nightly alarm clock for cleanup, and `@PreAuthorize` as a security guard checking your badge before letting you open a room.
->
-> **🌍 Real-World Use Case:** SaaS dashboards generate monthly PDF invoices asynchronously (`@Async`), purge expired OTPs nightly (`@Scheduled`), and restrict admin-only billing actions with `@PreAuthorize("hasRole('ADMIN')")`.
-
----
-
-## 2. Essential Formulas & Numbers Every Senior Engineer Must Know
+## 2. Essential Formulas, Numbers & JDK Internals
 
 ```
 +-----------------------------------------------------------------------------------+
-|                        SENIOR ENGINEERING FORMULA CHEAT SHEET                     |
+|                    SENIOR ENGINEERING FORMULA & NUMBER CHEAT SHEET                |
 +-----------------------------------------------------------------------------------+
-| 1. HikariCP Pool Sizing:   Pool Size = (CPU Cores * 2) + Effective Spindles (SSD=1)
-| 2. CPU-Bound Thread Pool:  Pool Size = CPU Cores + 1                              |
-| 3. I/O-Bound Thread Pool:  Pool Size = CPU Cores * (1 + WaitTime / ServiceTime)   |
-| 4. Little's Law:           L = λ * W (Avg Items in System = Arrival Rate * Latency)
-| 5. HashMap Index Formula:  Index = (Capacity - 1) & Hash                          |
-| 6. HashMap Treeification:  Bucket Size >= 8 AND Total Capacity >= 64              |
+| 1. HikariCP Pool Size     : (CPU Cores * 2) + Effective Spindles (SSD = 1)        |
+| 2. CPU-Bound Thread Pool  : CPU Cores + 1                                         |
+| 3. I/O-Bound Thread Pool  : CPU Cores * (1 + WaitTime / ServiceTime)              |
+| 4. Little's Law           : L = λ * W (In-flight items = Throughput × Latency)    |
+| 5. HashMap Bucket Index   : (Capacity - 1) & Hash  (load factor = 0.75)           |
+| 6. HashMap Treeification  : Bucket >= 8 AND Capacity >= 64 (untreeify < 6)        |
+| 7. ArrayList Growth       : 1.5x  (oldCapacity + (oldCapacity >> 1))              |
+| 8. Quorum Strong Overlap  : R + W > N  (e.g., N=3 -> W=2, R=2)                    |
+| 9. Container JVM Heap     : -XX:MaxRAMPercentage=70.0 (leave 25-30% off-heap!)    |
+| 10. RRF Hybrid RAG Score  : Σ 1 / (60 + rank_r(d))                                |
+| 11. Integer Cache Range   : -128 to 127                                           |
+| 12. Arrays.sort() JDK     : int[] = Dual-Pivot QuickSort | Object[] = TimSort     |
+| 13. Binary Search Mid     : low + ((high - low) >>> 1)  (overflow-safe)           |
+| 14. Snowflake ID Layout   : 1 sign | 41 timestamp | 10 worker | 12 sequence       |
 +-----------------------------------------------------------------------------------+
 ```
 
 ---
 
-## 3. 18 Rapid-Fire Senior Interview Gotchas
+## 3. 25 Rapid-Fire Senior Interview Gotchas
 
-1. **Integer Cache Trap**: `Integer a = 100, b = 100; a == b` is `true`. `Integer x = 200, y = 200; x == y` is `false` (cached only from `-128` to `127`).
-2. **Spring AOP Self-Invocation**: Calling `this.methodB()` inside the same class **bypasses the AOP proxy**, so `@Transactional`, `@Cacheable`, and `@Async` silently fail.
-3. **`@Transactional` Rollback Default**: Rolls back **ONLY for Unchecked Exceptions (`RuntimeException`)**. Use `rollbackFor = Exception.class` for checked exceptions.
-4. **ThreadLocal Memory Leaks**: Thread pools reuse threads; `ThreadLocalMap` entries have strong value references that stay in memory forever unless `.remove()` is called in a `finally` block.
-5. **Virtual Thread Pinning**: In Java 21–23, executing inside `synchronized` blocks pins OS carrier threads (fix with `ReentrantLock`). **Java 24+ (JEP 491)** eliminates `synchronized` pinning (native/JNI calls can still pin).
-6. **Never Pool Virtual Threads**: Create a new virtual thread per task with `Executors.newVirtualThreadPerTaskExecutor()`.
-7. **Open Session in View (OSIV) Anti-Pattern**: Keeps DB connections open across the entire HTTP request rendering, exhausting `HikariCP` connection pools. Disable it (`spring.jpa.open-in-view=false`).
-8. **Leftmost Prefix Rule**: A composite index on `(A, B, C)` cannot be used for queries filtering *only* on `B` or `C`.
-9. **Kafka Eager Rebalance**: Causes global Stop-The-World pauses. Use `CooperativeStickyAssignor` for non-disruptive rolling updates.
-10. **Dual-Write Danger**: Never call `orderRepo.save()` and `kafkaTemplate.send()` directly in the same method. Use the **Transactional Outbox Pattern + Debezium CDC**.
-11. **Deep Pagination**: `LIMIT 10 OFFSET 1000000` is slow because DB scans 1M rows. Use **Seek/Keyset Pagination** (`WHERE id > last_seen_id LIMIT 10`).
-12. **Cache Avalanche**: Stagger key expiration with randomized TTL jitter.
-13. **Cache Penetration**: Protect against queries for non-existent keys with a **Bloom Filter**.
-14. **Java is Strictly Pass-by-Value**: Object references are copied by value; reassigning the reference does not change the caller's pointer.
-15. **`finally` Block Return Trap**: A `return` statement in a `finally` block will silently swallow any exception thrown in the `try` block.
-16. **`ScopedValue` > `ThreadLocal` (Java 25 LTS)**: `ScopedValue` (JEP 506) is immutable, lexically bounded, zero-leak, and O(1) shareable across `StructuredTaskScope` child threads.
-17. **Spring AI 2.0 Baseline & Tool Loop**: Spring AI 2.0 targets **Spring Boot 4 / Spring Framework 7 / Jackson 3 / JSpecify** and extracts recursive tool calling out of `ChatModel` into **`ToolCallingAdvisor`** inside the Advisor chain.
-18. **Java 25–27 Memory & Security Wins**: Enable `-XX:+UseCompactObjectHeaders` on Java 25 LTS (default in Java 27 via JEP 534) for 10–20% smaller heaps, and never expose `@McpTool` endpoints without tenant authorization checks and input guardrails (`SafeGuardAdvisor`).
+### Core Java, Concurrency & JVM
+1. **Integer Cache Trap:** `Integer` `100 == 100` is `true`, `200 == 200` is `false` — always use `.equals()`.
+2. **Java Is Strictly Pass-by-Value:** Object references are copied by value; reassigning doesn't alter the caller's pointer.
+3. **`Optional.orElse()` Eager Trap:** Always evaluates its argument even on non-empty `Optional` — use `orElseGet(Supplier)`.
+4. **`finally` Return Trap:** A `return` inside `finally` silently swallows any exception from `try`/`catch`.
+5. **Mutable `HashMap` Keys:** Mutating fields used in `hashCode()` after insertion orphans entries — use immutable `record`s.
+6. **`Arrays.asList()` vs `List.of()`:** `asList` is fixed-size & allows `null`; `List.of` is truly immutable & throws NPE on `null`.
+7. **`ThreadLocal` Leak vs `ScopedValue`:** Always `.remove()` in `finally` — or prefer immutable, zero-leak **`ScopedValue` (Java 25 JEP 506)**.
+8. **Virtual Thread Pinning:** Java 21–23 pins on `synchronized` (fix: `ReentrantLock`). **Java 24+ (JEP 491)** eliminates `synchronized` pinning (native/JNI can still pin).
+9. **Never Pool Virtual Threads:** Spawn per task via `Executors.newVirtualThreadPerTaskExecutor()`.
+10. **Java 25–27 Free Wins:** Enable `-XX:+UseCompactObjectHeaders` on Java 25 (default in Java 27 JEP 534) + AOT Cache (`-XX:AOTCache`) for faster startup & 10–20% smaller heaps.
+
+### Spring, Databases & Distributed Systems
+11. **Spring AOP Self-Invocation:** `this.method()` bypasses the proxy — `@Transactional`, `@Cacheable`, and `@Async` silently do nothing.
+12. **`@Transactional` Rollback Default:** Unchecked exceptions only — add `rollbackFor = Exception.class` for checked exceptions.
+13. **OSIV Anti-Pattern:** Set `spring.jpa.open-in-view=false` so DB connections aren't held during HTTP/JSON rendering.
+14. **Leftmost Prefix Rule:** Composite index `(A, B, C)` cannot accelerate filters on *only* `B` or `C`.
+15. **Deep Pagination:** Replace `OFFSET 1000000` with **Seek/Keyset Pagination** (`WHERE id > last_id LIMIT 10`).
+16. **UUID v4 vs UUID v7:** Random UUID v4 fragments B+Tree indexes; time-ordered **UUID v7** keeps inserts append-friendly.
+17. **Zero-Downtime DB Migrations:** Use **Expand-Contract** + `CREATE INDEX CONCURRENTLY` + keyset backfills.
+18. **Kafka Rebalance Storms:** Use **`CooperativeStickyAssignor`** instead of eager stop-the-world rebalances.
+19. **Dual-Write Danger:** Never call `repo.save()` + `kafka.send()` directly — use **Transactional Outbox + Debezium CDC**.
+20. **Cache Failures:** Penetration → **Bloom Filter**; Avalanche → **TTL Jitter**; Hot-Key/Stampede → **mutex/request coalescing**.
+
+### Cloud, Networking, DSA & AI Engineering
+21. **K8s `OOMKilled` (Exit 137):** Kernel kills containers when total RSS (Heap + Metaspace + Direct + Stacks) exceeds limit — leave 25–30% off-heap headroom & keep `preStop` sleep for zero-downtime drains.
+22. **HTTP/2 + L4 LB Pinning:** L4 balances per TCP socket, pinning all multiplexed gRPC/HTTP/2 calls to 1 pod — use L7 or client-side LB.
+23. **Top-K Streams:** Use a **Min-Heap of size `K`** ($O(N \log K)$ time, $O(K)$ RAM) instead of sorting the entire dataset.
+24. **Spring AI 2.0 & Tool Security:** Targets **Boot 4 / Framework 7 / Jackson 3 / JSpecify**; extracts recursive tool loop into **`ToolCallingAdvisor`**; enforce tenant RBAC inside `@Tool`/`@McpTool` Java code + `SafeGuardAdvisor`.
+25. **RAG & Prompt Caching:** Fix bad RAG by inspecting **retrieval/chunking** first (Hybrid Search + RRF); keep **static instructions at the TOP** of prompts (never put `LocalDateTime.now()` on line 1!) to maximize prefix-cache hits.
 
 ---
 
-> **Return to Master Index**: [Master Repository Index](README.md)
+> **Return to Master Index**: [README.md](README.md) · **Full Study Plan**: [STUDY_ROADMAP.md](STUDY_ROADMAP.md)
