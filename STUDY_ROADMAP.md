@@ -1,11 +1,11 @@
-# Study Roadmap — Complete 12-Track Senior Engineering Blueprint
+# Study Roadmap — Complete 17-Track Senior Engineering Blueprint
 
 > **Navigation**: [Master Index](README.md) | [Master Quick Revision](QUICK_REVISION.md) | [Start Day 1: Java Basics](core-java/01_Java_Basics_Foundations.md)
 
 ---
 
 ## 🎯 How This Repository Is Organized
-All **262 interview topics** are grouped into **12 modular folders**, each numbered sequentially (`01_`, `02_`, `03_...`) with its own `README.md` index and `QUICK_REVISION.md` cheat sheet. Every topic includes **deep internals**, code snippets, **💡 Simple Explanations (everyday analogies)**, and **🌍 Real-World Use Cases**.
+All **300+ interview topics** are grouped into **17 modular folders**, each numbered sequentially (`01_`, `02_`, `03_...`) with its own `README.md` index and `QUICK_REVISION.md` cheat sheet. Every topic includes **deep internals**, code snippets, **💡 Simple Explanations (everyday analogies)**, and **🌍 Real-World Use Cases**.
 
 ```
 +-----------------------------------------------------------------------------------+
@@ -81,6 +81,14 @@ All **262 interview topics** are grouped into **12 modular folders**, each numbe
 - [02 Agentic AI & Gen AI Engineering](ai-engineering/02_Agentic_AI_and_GenAI_Engineering.md) — Bounded loops, Prompt Injection, Hybrid RRF, Model Fallback, Semantic Cache, HITL
 - [03 Vector DBs, HNSW & RAG Chunking](ai-engineering/03_Vector_Databases_HNSW_and_Chunking.md) — HNSW vs IVF vs Flat, Cosine/Dot/L2, quantization, chunking
 - [04 MCP Wire Flow, A2A & Context Engineering](ai-engineering/04_MCP_A2A_and_Context_Engineering.md) — JSON-RPC 2.0, MCP vs A2A, memory tiers, prefix caching
+
+### 🟤 Bonus Senior / Architect Tracks (5 Folders)
+- **LLD Case Studies** ([`lld-case-studies/`](lld-case-studies/README.md) · [Quick Revision](lld-case-studies/QUICK_REVISION.md))
+- **Testing & Quality** ([`testing-quality/`](testing-quality/README.md) · [Quick Revision](testing-quality/QUICK_REVISION.md))
+- **AWS Cloud Essentials** ([`cloud-aws/`](cloud-aws/README.md) · [Quick Revision](cloud-aws/QUICK_REVISION.md))
+- **Comparisons & Trade-Offs** ([`api-comparison-series/`](api-comparison-series/README.md) · [Quick Revision](api-comparison-series/QUICK_REVISION.md))
+- **Behavioral & Staff STAR** ([`behavioral-star/`](behavioral-star/README.md) · [Quick Revision](behavioral-star/QUICK_REVISION.md))
+
 - **Final Day Sprint:** Review [Master Quick Revision](QUICK_REVISION.md) + scan all 12 per-section `QUICK_REVISION.md` tables!
 
 ---

@@ -1,13 +1,13 @@
 # Java & Spring Boot Senior Engineering Interview Master Guide (8+ Years Experience)
 
-Welcome to the comprehensive, production-grade **Java & Spring Boot Technical Interview Knowledge Base**. Every topic includes **deep technical internals**, diagrams, code snippets, **💡 Simple Explanations (everyday analogies)**, and **🌍 Real-World Use Cases** — organized into **12 modular folders** for easy reading and daily `@dev.vibecoder-ai` Shorts/Reels automation.
+Welcome to the comprehensive, production-grade **Java & Spring Boot Technical Interview Knowledge Base**. Every topic includes **deep technical internals**, diagrams, code snippets, **💡 Simple Explanations (everyday analogies)**, and **🌍 Real-World Use Cases** — organized into **17 modular folders** for easy reading and daily `@dev.vibecoder-ai` Shorts/Reels automation.
 
 ---
 
 
 ## ⚡ Per-Section Quick Revision Cheat Sheets
 
-[ai-engineering](ai-engineering/QUICK_REVISION.md) · [concurrency-jvm](concurrency-jvm/QUICK_REVISION.md) · [core-java](core-java/QUICK_REVISION.md) · [databases-caching](databases-caching/QUICK_REVISION.md) · [design-patterns](design-patterns/QUICK_REVISION.md) · [devops-security](devops-security/QUICK_REVISION.md) · [distributed-systems](distributed-systems/QUICK_REVISION.md) · [dsa](dsa/QUICK_REVISION.md) · [networking-os](networking-os/QUICK_REVISION.md) · [spring-boot-4](spring-boot-4/QUICK_REVISION.md) · [spring-ecosystem](spring-ecosystem/QUICK_REVISION.md) · [system-design](system-design/QUICK_REVISION.md)
+[ai-engineering](ai-engineering/QUICK_REVISION.md) · [api-comparison-series](api-comparison-series/QUICK_REVISION.md) · [behavioral-star](behavioral-star/QUICK_REVISION.md) · [cloud-aws](cloud-aws/QUICK_REVISION.md) · [concurrency-jvm](concurrency-jvm/QUICK_REVISION.md) · [core-java](core-java/QUICK_REVISION.md) · [databases-caching](databases-caching/QUICK_REVISION.md) · [design-patterns](design-patterns/QUICK_REVISION.md) · [devops-security](devops-security/QUICK_REVISION.md) · [distributed-systems](distributed-systems/QUICK_REVISION.md) · [dsa](dsa/QUICK_REVISION.md) · [lld-case-studies](lld-case-studies/QUICK_REVISION.md) · [networking-os](networking-os/QUICK_REVISION.md) · [spring-boot-4](spring-boot-4/QUICK_REVISION.md) · [spring-ecosystem](spring-ecosystem/QUICK_REVISION.md) · [system-design](system-design/QUICK_REVISION.md) · [testing-quality](testing-quality/QUICK_REVISION.md)
 
 ---
 
@@ -83,6 +83,14 @@ All 40 modules are structured in logical learning phases with deep-dive technica
 - **[Spring Boot 4 & Framework 7 (`spring-boot-4/`)](spring-boot-4/README.md)** — [Boot 3 → 4 & JSpecify Migration](spring-boot-4/01_Boot_4_Framework_7_Migration.md) · [AOT, GraalVM Native & HTTP Clients](spring-boot-4/02_AOT_GraalVM_Native_and_HTTP_Clients.md)
 - **[AI Engineering (`ai-engineering/`)](ai-engineering/README.md)** — [Vector DBs, HNSW & Chunking](ai-engineering/03_Vector_Databases_HNSW_and_Chunking.md) · [MCP Wire Flow, A2A & Context Engineering](ai-engineering/04_MCP_A2A_and_Context_Engineering.md)
 - **[Networking & Linux OS (`networking-os/`)](networking-os/README.md)** — [TCP, HTTP/3 (QUIC) & TLS 1.3](networking-os/01_TCP_HTTP3_QUIC_and_TLS13.md) · [Linux Internals for Java Devs](networking-os/02_Linux_Internals_for_Java_Devs.md)
+
+
+### 🔷 Architecture, Cloud, Testing, Comparisons & Behavioral Folders
+- **[LLD Case Studies (`lld-case-studies/`)](lld-case-studies/README.md)** — [Parking Lot & Elevator](lld-case-studies/01_Parking_Lot_and_Elevator.md) · [Splitwise & BookMyShow](lld-case-studies/02_Splitwise_and_BookMyShow.md) · [Rate Limiter, In-Memory FS & Notifications](lld-case-studies/03_Rate_Limiter_and_Notification_Engine.md)
+- **[Testing & Quality (`testing-quality/`)](testing-quality/README.md)** — [Testing Pyramid, Testcontainers & Pact](testing-quality/01_Testing_Pyramid_and_Contract_Testing.md) · [ArchUnit, Mutation, Load & Chaos](testing-quality/02_ArchUnit_Mutation_Load_and_Chaos.md)
+- **[AWS Cloud Essentials (`cloud-aws/`)](cloud-aws/README.md)** — [ECS/EKS/Lambda, S3 & SQS/SNS](cloud-aws/01_Compute_Storage_and_Messaging.md) · [RDS/Aurora/DynamoDB, IAM, VPC & Secrets](cloud-aws/02_Databases_IAM_VPC_and_Secrets.md)
+- **[Trade-Off & Comparison Series (`api-comparison-series/`)](api-comparison-series/README.md)** — [Java vs Go vs Kotlin vs Python](api-comparison-series/01_Java_vs_Go_Kotlin_Python.md) · [Monolith/Modulith/Microservices & SQL/NoSQL](api-comparison-series/02_Architecture_and_DB_Tradeoffs.md)
+- **[Behavioral & Staff STAR Rounds (`behavioral-star/`)](behavioral-star/README.md)** — [Senior & Staff STAR Story Playbook](behavioral-star/01_Senior_Staff_STAR_Stories.md)
 
 ---
 

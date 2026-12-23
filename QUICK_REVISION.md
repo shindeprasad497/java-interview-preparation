@@ -2,11 +2,11 @@
 
 > **Navigation**: [Master Index](README.md) | [Study Roadmap](STUDY_ROADMAP.md)
 
-The **1-page master cheat sheet** spanning all **12 sections (262 topics)**. For topic-by-topic tables with **💡 Simple Explanations** and **🌍 Real-World Use Cases**, jump straight to the per-section revision cards below!
+The **1-page master cheat sheet** spanning all **17 sections (300+ topics)**. For topic-by-topic tables with **💡 Simple Explanations** and **🌍 Real-World Use Cases**, jump straight to the per-section revision cards below!
 
 ---
 
-## ⚡ Per-Section Quick Revision Cheat Sheets (All 12 Folders)
+## ⚡ Per-Section Quick Revision Cheat Sheets (All 17 Folders)
 
 | Section | Cheat Sheet | Focus |
 | :--- | :--- | :--- |
@@ -22,6 +22,11 @@ The **1-page master cheat sheet** spanning all **12 sections (262 topics)**. For
 | **DevOps & Security** | [devops-security/QUICK_REVISION.md](devops-security/QUICK_REVISION.md) | Observability, Docker/K8s, OWASP, CI/CD |
 | **Networking & Linux OS** | [networking-os/QUICK_REVISION.md](networking-os/QUICK_REVISION.md) | TCP, HTTP/3 (QUIC), TLS 1.3, `epoll`, zero-copy, cgroups |
 | **AI Engineering** | [ai-engineering/QUICK_REVISION.md](ai-engineering/QUICK_REVISION.md) | Spring AI 2.0, Agentic AI, HNSW Vector DBs, MCP/A2A |
+| **LLD Case Studies** | [lld-case-studies/QUICK_REVISION.md](lld-case-studies/QUICK_REVISION.md) | Parking Lot, Elevator, Splitwise, BookMyShow, Notifications |
+| **Testing & Quality** | [testing-quality/QUICK_REVISION.md](testing-quality/QUICK_REVISION.md) | Testcontainers, Pact, ArchUnit, PITest, k6/Chaos |
+| **AWS Cloud Essentials** | [cloud-aws/QUICK_REVISION.md](cloud-aws/QUICK_REVISION.md) | ECS/EKS/Lambda, S3, SQS/SNS, Aurora, DynamoDB, IAM/VPC |
+| **Comparisons & Trade-Offs** | [api-comparison-series/QUICK_REVISION.md](api-comparison-series/QUICK_REVISION.md) | Java/Go/Kotlin/Python, Modulith, SQL vs NoSQL, Sync vs Async |
+| **Behavioral & Staff STAR** | [behavioral-star/QUICK_REVISION.md](behavioral-star/QUICK_REVISION.md) | Outage RCA, Conflict/ADR, Tech Debt ROI, Mentorship |
 
 ---
 
