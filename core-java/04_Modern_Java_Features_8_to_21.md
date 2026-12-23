@@ -1,6 +1,6 @@
 # 04. Modern Java Features, Functional Interfaces, Comparable vs. Comparator (Java 8 to 21 LTS)
 
-> **Navigation**: [Master Index](../README.md) | [Previous: Collections & Generics](03_Collections_Framework_Generics.md) | [Next: Java I/O & NIO](05_Java_IO_NIO_Netty.md)
+> **Navigation**: [Master Index](../README.md) | [Previous: Collections & Generics](03_Collections_Framework_Generics.md) | [Next: Java I/O & NIO](06_Java_IO_NIO_Netty.md)
 
 ---
 
@@ -252,10 +252,10 @@ public class PaymentNotificationService {
 ---
 
 > [!TIP]
-> **Continue to Java 22–27 (Java 25 LTS)**: For Stream Gatherers (JEP 485), Flexible Constructor Bodies (JEP 513), Scoped Values (JEP 506), Module Imports (JEP 511), Compact Object Headers (JEP 519/534), FFM API (JEP 454), HTTP/3 (JEP 517), and Post-Quantum TLS 1.3 (JEP 527), see **[38 Java 22 to 27 Latest Features](38_Java_22_to_27_Latest_Features.md)**.
+> **Continue to Java 22–27 (Java 25 LTS)**: For Stream Gatherers (JEP 485), Flexible Constructor Bodies (JEP 513), Scoped Values (JEP 506), Module Imports (JEP 511), Compact Object Headers (JEP 519/534), FFM API (JEP 454), HTTP/3 (JEP 517), and Post-Quantum TLS 1.3 (JEP 527), see **[38 Java 22 to 27 Latest Features](05_Java_22_to_27_Latest_Features.md)**.
 
 > **💡 Simple Explanation:** Pattern matching switch is like an advanced mail sorter robot that automatically opens packages and instantly pulls out the exact recipient name and address without you having to manually unpack them.
 >
 > **🌍 Real-World Use Case:** Handling different payment notification response statuses in an e-commerce checkout flow to dynamically trigger SMS alerts or fraud team alarms.
 
-> **Next Chapter**: [05 Java I/O, NIO & Netty Architecture](05_Java_IO_NIO_Netty.md)
+> **Next Chapter**: [05 Java I/O, NIO & Netty Architecture](06_Java_IO_NIO_Netty.md)

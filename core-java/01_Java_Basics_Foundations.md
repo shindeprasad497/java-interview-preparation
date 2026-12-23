@@ -1,6 +1,6 @@
 # 01. Java Basics & Core Foundations
 
-> **Navigation**: [Master Index](../README.md) | [Study Roadmap](../00_Study_Roadmap.md) | [Next: Strings & Memory](02_Strings_Memory_Algorithms.md)
+> **Navigation**: [Master Index](../README.md) | [Study Roadmap](../STUDY_ROADMAP.md) | [Next: Strings & Memory](02_Strings_Memory_Algorithms.md)
 
 ---
 

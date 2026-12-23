@@ -1,6 +1,6 @@
 # Networking & Linux OS Internals for Backend Engineers
 
-> **Navigation**: [Master Index](../README.md) | [Study Roadmap](../00_Study_Roadmap.md)
+> **Navigation**: [Master Index](../README.md) | [Study Roadmap](../STUDY_ROADMAP.md) | [Quick Revision](QUICK_REVISION.md)
 
 The low-level **networking, TLS, and Linux kernel mechanics** behind Netty, Virtual Threads, Docker containers, high-throughput Java APIs, and production incident debugging.
 

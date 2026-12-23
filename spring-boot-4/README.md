@@ -1,6 +1,6 @@
 # Spring Boot 4 & Spring Framework 7
 
-> **Navigation**: [Master Index](../README.md) | [Study Roadmap](../00_Study_Roadmap.md)
+> **Navigation**: [Master Index](../README.md) | [Study Roadmap](../STUDY_ROADMAP.md) | [Quick Revision](QUICK_REVISION.md)
 
 Dedicated guide to the **Spring Boot 4 / Spring Framework 7** generation (2026 baseline powering Spring AI 2.0) — breaking changes, null-safety, AOT/Native images, and modern HTTP clients.
 

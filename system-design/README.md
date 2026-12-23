@@ -1,6 +1,6 @@
 # System Design Internals & Building Blocks
 
-> **Navigation**: [Master Index](../README.md) | [Study Roadmap](../00_Study_Roadmap.md)
+> **Navigation**: [Master Index](../README.md) | [Study Roadmap](../STUDY_ROADMAP.md) | [Quick Revision](QUICK_REVISION.md)
 
 Core **distributed system design building blocks** — internals, trade-offs, math, and production failure modes tested in senior/staff interviews.
 
