@@ -1,6 +1,6 @@
 # 38. Modern Java 22 to 27 (Java 25 LTS, Stream Gatherers, FFM, HTTP/3 & JVM Advances)
 
-> **Navigation**: [Master Index](README.md) | [Previous: Spring AI Guide](36_Spring_AI_Generative_AI_Guide.md) | [Next: Quick Revision Checklist](37_Quick_Revision_Checklist.md)
+> **Navigation**: [Master Index](README.md) | [Previous: Spring AI Guide](36_Spring_AI_Generative_AI_Guide.md) | [Next: Agentic AI & Gen AI Engineering](39_Agentic_AI_and_GenAI_Engineering.md)
 
 ---
 
@@ -337,4 +337,4 @@ public class StructuredAiAggregator {
 
 ---
 
-> **Next Chapter**: [37 Quick Revision Checklist & Interview Cheat Sheet](37_Quick_Revision_Checklist.md)
+> **Next Chapter**: [39 Agentic AI & Gen AI Engineering](39_Agentic_AI_and_GenAI_Engineering.md)

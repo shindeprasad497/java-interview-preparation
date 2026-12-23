@@ -111,5 +111,55 @@ spring:
 
 ---
 
+### Q2. What is the difference between `startupProbe`, `livenessProbe`, and `readinessProbe` in Kubernetes?
+**Answer:**
+- **`startupProbe`**: Protects slow-starting JVMs — disables liveness/readiness checks until the app finishes booting.
+- **`livenessProbe`**: Checks if the JVM is deadlocked/frozen — **failure restarts the pod**.
+- **`readinessProbe`**: Checks if the pod can serve traffic right now (e.g., DB/Kafka reachable) — **failure removes it from Service load balancing** without killing it!
+
+```yaml
+readinessProbe:
+  httpGet:
+    path: /actuator/health/readiness
+    port: 8080
+  periodSeconds: 5
+  failureThreshold: 3
+```
+
+> [!TIP]
+> **Production Trap**: Never wire external dependencies (like a flaky third-party API or DB restart) into `livenessProbe` — otherwise K8s enters a **cascading restart storm** across every healthy pod!
+
+---
+
+### Q3. Why do Java containers get `OOMKilled` (exit code 137) even when `-Xmx` is set below the K8s memory limit?
+**Answer:**
+`-Xmx` limits **only Java Heap**. The JVM also consumes **Metaspace, Thread Stacks (~1 MB × threads), Direct ByteBuffers (Netty/NIO), CodeCache, and native libs**. Always leave **25–30% headroom** above heap inside container memory limits.
+
+```dockerfile
+# Safe formula: 70-75% of container limit goes to heap; rest covers Metaspace/stacks/direct mem
+ENTRYPOINT ["java", "-XX:+UseContainerSupport", "-XX:MaxRAMPercentage=70.0", "-XX:MaxDirectMemorySize=256m", "-jar", "app.jar"]
+```
+
+> [!TIP]
+> On **Java 25+**, add `-XX:+UseCompactObjectHeaders` (default in Java 27) to shrink object headers and cut heap usage by 10–20% inside K8s pods!
+
+---
+
+### Q4. How do you achieve true zero-downtime rolling updates in Kubernetes when a pod terminates?
+**Answer:**
+During `RollingUpdate`, K8s removes the pod IP from kube-proxy/Ingress **asynchronously** in parallel with sending `SIGTERM`. Without a `preStop` sleep, in-flight requests still arrive at the dying pod and return **HTTP 502**!
+
+```yaml
+lifecycle:
+  preStop:
+    exec:
+      command: ["sh", "-c", "sleep 5"] # Wait for load balancer endpoints to drain before SIGTERM!
+```
+
+> [!TIP]
+> Always ensure `terminationGracePeriodSeconds` > `preStop sleep` + `spring.lifecycle.timeout-per-shutdown-phase` (e.g., `45s` > `5s + 30s`).
+
+---
+
 > **Next Chapter**: [31 System Design: High-Scale Scenarios & Protocols](31_System_Design_High_Scale_Scenarios.md)
 

@@ -66,5 +66,52 @@ Directly executing `ALTER TABLE orders RENAME COLUMN email TO customer_email;` i
 
 ---
 
+### Q2. Why can adding an index or `NOT NULL` column lock production tables in PostgreSQL?
+**Answer:**
+A standard `CREATE INDEX` acquires a `SHARE` lock that **blocks all writes** (`INSERT`/`UPDATE`/`DELETE`) while scanning millions of rows. Use **`CREATE INDEX CONCURRENTLY`** (and run it outside a transaction!) so live traffic keeps writing.
+
+```sql
+-- ❌ Locks writes on a 50M-row table!
+CREATE INDEX idx_orders_user ON orders (user_id);
+
+-- ✅ Zero-downtime concurrent index build (non-transactional)
+-- In Flyway: create paired V3__add_index.sql.conf with executeInTransaction=false
+CREATE INDEX CONCURRENTLY IF NOT EXISTS idx_orders_user ON orders (user_id);
+```
+
+> [!TIP]
+> Never edit an already-applied Flyway migration file — Flyway verifies SHA checksums in `flyway_schema_history` and refuses to boot on mismatch!
+
+---
+
+### Q3. How do you safely backfill millions of rows without saturating database replication?
+**Answer:**
+Never run a single giant `UPDATE orders SET customer_email = email;` — it creates massive WAL spikes, dead tuples, and replica lag. Backfill in **throttled keyset batches** (e.g., 5,000 rows per commit):
+
+```sql
+UPDATE orders
+SET customer_email = email
+WHERE id BETWEEN :startId AND :endId
+  AND customer_email IS NULL;
+```
+
+> [!TIP]
+> Pair keyset backfills with a `pg_stat_replication` lag check and short sleep jitter between batches so live OLTP latency stays flat.
+
+---
+
+### Q4. Should Spring Boot auto-run migrations on startup in multi-replica Kubernetes clusters?
+**Answer:**
+Both Flyway and Liquibase acquire a **distributed DB lock** so only one pod migrates at a time — *however*, running destructive migrations on startup can cause crash loops or slow rolling updates. Best practice for large teams is running migrations as a **pre-deploy CI/CD Job** (or Kubernetes `initContainer`) before app pods roll out.
+
+```yaml
+# Safer production pattern: run Flyway in CI/CD job, disable auto-migrate in app pods
+spring:
+  flyway:
+    enabled: false
+```
+
+---
+
 > **Next Chapter**: [23 Redis Caching Patterns, Cache Failures & NoSQL](23_Redis_Caching_Patterns_NoSQL.md)
 

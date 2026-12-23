@@ -1,6 +1,6 @@
 # 37. Quick Revision Checklist, Master Annotations Guide & Cheat Sheet
 
-> **Navigation**: [Master Index](README.md) | [Previous: Java 22 to 27 Latest Features](38_Java_22_to_27_Latest_Features.md) | [Study Roadmap](00_Study_Roadmap.md)
+> **Navigation**: [Master Index](README.md) | [Previous: Tricky Java Spot-the-Bug Challenges](40_Tricky_Java_Spot_The_Bug_Challenges.md) | [Study Roadmap](00_Study_Roadmap.md)
 
 ---
 

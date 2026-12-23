@@ -6,7 +6,7 @@ Welcome to the comprehensive, production-grade **Java & Spring Boot Technical In
 
 ## 📚 Complete Module Directory (Sequential: Basic $\rightarrow$ Advanced)
 
-All 38 modules are structured in logical learning phases with deep-dive technical explanations, ASCII diagrams, code snippets, trade-offs, and real failure scenarios.
+All 40 modules are structured in logical learning phases with deep-dive technical explanations, ASCII diagrams, code snippets, trade-offs, and real failure scenarios.
 
 ### 🔷 Phase 1: Core Java & Language Fundamentals (Basic to Intermediate)
 - **[00 Study Roadmap & Weekly Plan](00_Study_Roadmap.md)** — 6-Week Structured Prep Plan, Daily Targets & Competency Grid.
@@ -58,6 +58,8 @@ All 38 modules are structured in logical learning phases with deep-dive technica
 - **[36 Spring AI 2.0, MCP, RAG, Agents & Extensions](36_Spring_AI_Generative_AI_Guide.md)** — Spring AI 1.1/2.0 baseline, `ToolCallingAdvisor`, Modular RAG, `@McpTool`, Guardrails, Evaluation, Multi-Agent & Java 25+ extensions.
 - **[37 Quick Revision Checklist & Cheat Sheet](37_Quick_Revision_Checklist.md)** — 1-Page Pre-Interview Cheat Sheet, Top 30 Spring Annotations, 18 Senior Gotchas.
 - **[38 Modern Java 22 to 27 (Java 25 LTS)](38_Java_22_to_27_Latest_Features.md)** — Stream Gatherers, Flexible Constructors, Scoped Values, Structured Concurrency, Compact Object Headers, FFM API, HTTP/3, Post-Quantum TLS 1.3.
+- **[39 Agentic AI & Gen AI Engineering](39_Agentic_AI_and_GenAI_Engineering.md)** — Bounded agent loops, Prompt Injection defense, Hybrid Search + RRF, Grounded Citations, Model Fallback Routing, Semantic Caching, Local vs Cloud LLMs, HITL checkpoints.
+- **[40 Tricky Java Spot-the-Bug Challenges](40_Tricky_Java_Spot_The_Bug_Challenges.md)** — Wrapper caching (`==`), mutable `HashMap` keys, `Optional.orElse()`, `finally` swallowing exceptions, `List.of()`, `ConcurrentModificationException`, `@Transactional` checked exceptions, loop concatenation.
 
 ---
 

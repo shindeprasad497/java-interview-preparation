@@ -17,7 +17,7 @@ This roadmap is engineered to take you from core JVM & language mechanics throug
 |  🟧 WEEK 3: SOLID, Spring Core, Boot 3 Internals & Security (Modules 12 - 16)    |
 |  🟪 WEEK 4: Batch, JPA, Database Indexing & SQL Tuning (Modules 17 - 23)        |
 |  🟫 WEEK 5: Kafka, RabbitMQ, Microservices & Cloud (Modules 24 - 30)              |
-|  🟥 WEEK 6: System Design, Incidents, Leadership & AI (Modules 31 - 38)           |
+|  🟥 WEEK 6: System Design, Incidents, Leadership & AI (Modules 31 - 40)           |
 +-----------------------------------------------------------------------------------+
 ```
 
@@ -74,6 +74,8 @@ This roadmap is engineered to take you from core JVM & language mechanics throug
 - **[36 Spring AI 2.0, Agents & Extensions](36_Spring_AI_Generative_AI_Guide.md)**: `ToolCallingAdvisor`, Modular RAG, `@McpTool`, Guardrails, Evaluation, Capstone extensions.
 - **[37 Quick Revision Checklist](37_Quick_Revision_Checklist.md)**: 1-Page Pre-Interview Cheat Sheet, Top 30 Annotations, 18 Senior Gotchas.
 - **[38 Java 22 to 27 (Java 25 LTS)](38_Java_22_to_27_Latest_Features.md)**: Stream Gatherers, Scoped Values, Flexible Constructors, Compact Object Headers, FFM, HTTP/3, Post-Quantum TLS 1.3.
+- **[39 Agentic AI & Gen AI Engineering](39_Agentic_AI_and_GenAI_Engineering.md)**: Bounded agents, Prompt Injection security, Hybrid Search + RRF, Model Routing, Semantic Cache, HITL.
+- **[40 Tricky Java Spot-the-Bug Challenges](40_Tricky_Java_Spot_The_Bug_Challenges.md)**: Interactive output prediction & silent production bug challenges.
 
 ---
 
