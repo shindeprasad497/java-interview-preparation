@@ -77,6 +77,9 @@ This roadmap is engineered to take you from core JVM & language mechanics throug
 - **[39 Agentic AI & Gen AI Engineering](39_Agentic_AI_and_GenAI_Engineering.md)**: Bounded agents, Prompt Injection security, Hybrid Search + RRF, Model Routing, Semantic Cache, HITL.
 - **[40 Tricky Java Spot-the-Bug Challenges](40_Tricky_Java_Spot_The_Bug_Challenges.md)**: Interactive output prediction & silent production bug challenges.
 
+### ⚫ Dedicated Section: DSA Internals, Features & Use Cases (`dsa/`)
+- **[DSA Master Index & Selection Matrix](dsa/README.md)**: [Arrays & Hashing](dsa/01_Arrays_Strings_Hashing_Internals.md) · [Lists, Stacks & Queues](dsa/02_LinkedLists_Stacks_Queues_Deques_Internals.md) · [Trees, B+Tree & Tries](dsa/03_Trees_BST_AVL_RedBlack_BTree_Internals.md) · [Heaps & Priority Queues](dsa/04_Heaps_PriorityQueues_Internals.md) · [Graphs & Union-Find](dsa/05_Graphs_ShortestPaths_UnionFind_Internals.md) · [Searching, Sorting, DP & Greedy](dsa/06_DynamicProgramming_Greedy_Searching_Sorting_Internals.md).
+
 ---
 
 > **Begin Day 1**: [01 Java Basics & Core Foundations](01_Java_Basics_Foundations.md)

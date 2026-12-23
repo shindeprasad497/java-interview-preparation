@@ -61,6 +61,15 @@ All 40 modules are structured in logical learning phases with deep-dive technica
 - **[39 Agentic AI & Gen AI Engineering](39_Agentic_AI_and_GenAI_Engineering.md)** — Bounded agent loops, Prompt Injection defense, Hybrid Search + RRF, Grounded Citations, Model Fallback Routing, Semantic Caching, Local vs Cloud LLMs, HITL checkpoints.
 - **[40 Tricky Java Spot-the-Bug Challenges](40_Tricky_Java_Spot_The_Bug_Challenges.md)** — Wrapper caching (`==`), mutable `HashMap` keys, `Optional.orElse()`, `finally` swallowing exceptions, `List.of()`, `ConcurrentModificationException`, `@Transactional` checked exceptions, loop concatenation.
 
+### 🔷 Dedicated Section: Data Structures & Algorithms (Internal Working, Features & Use Cases)
+- **[DSA Master Index & Selection Matrix](dsa/README.md)** — Complete internals-first DSA guide (no LeetCode boilerplate).
+  - [01 Arrays, Strings & Hashing Internals](dsa/01_Arrays_Strings_Hashing_Internals.md) — Cache locality, `HashMap` treeification, Consistent Hashing, Bloom Filters.
+  - [02 Linked Lists, Stacks, Queues & Deques Internals](dsa/02_LinkedLists_Stacks_Queues_Deques_Internals.md) — `ArrayDeque` vs `LinkedList`, Ring Buffers, Monotonic Stack/Deque, LRU/LFU.
+  - [03 Trees, BST, Red-Black, B+Tree & Trie Internals](dsa/03_Trees_BST_AVL_RedBlack_BTree_Internals.md) — AVL vs Red-Black, B+Trees (DB pages), Radix Tries, Segment/Fenwick, Skip Lists.
+  - [04 Heaps & Priority Queues Internals](dsa/04_Heaps_PriorityQueues_Internals.md) — Flat array heap math, $O(N)$ `heapify`, Java `PriorityQueue`, Top-K streaming.
+  - [05 Graphs, Shortest Paths & Union-Find Internals](dsa/05_Graphs_ShortestPaths_UnionFind_Internals.md) — Matrix vs List, BFS/DFS, Kahn's Topological Sort, Dijkstra vs Bellman-Ford vs A*, DSU.
+  - [06 Searching, Sorting, DP & Greedy Internals](dsa/06_DynamicProgramming_Greedy_Searching_Sorting_Internals.md) — Binary Search, Dual-Pivot QuickSort vs TimSort, Radix/Counting Sort, DP vs Greedy.
+
 ---
 
 ## 📌 Topic Matrix by Seniority Level
