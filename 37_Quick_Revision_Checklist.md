@@ -1,6 +1,6 @@
 # 37. Quick Revision Checklist, Master Annotations Guide & Cheat Sheet
 
-> **Navigation**: [Master Index](README.md) | [Previous: Tricky Java Spot-the-Bug Challenges](40_Tricky_Java_Spot_The_Bug_Challenges.md) | [Study Roadmap](00_Study_Roadmap.md)
+> **Navigation**: [Master Index](README.md) | [Previous: Tricky Java Spot-the-Bug Challenges](core-java/40_Tricky_Java_Spot_The_Bug_Challenges.md) | [Study Roadmap](00_Study_Roadmap.md)
 
 ---
 

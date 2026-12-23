@@ -14,6 +14,7 @@ A **senior-interview focused DSA section** covering **how data structures and al
 4. **[04 Heaps & Priority Queue Internals](04_Heaps_PriorityQueues_Internals.md)** — Array-backed binary heap layout, `heapify` $O(N)$ vs insert $O(N \log N)$, Java `PriorityQueue`, Top-K streaming & scheduler use cases.
 5. **[05 Graphs, Shortest Paths & Union-Find Internals](05_Graphs_ShortestPaths_UnionFind_Internals.md)** — Matrix vs Adjacency List memory, BFS vs DFS, Topological Sort, Dijkstra vs Bellman-Ford vs A*, MST, Disjoint Set Union (path compression & rank).
 6. **[06 Searching, Sorting, DP & Greedy Internals](06_DynamicProgramming_Greedy_Searching_Sorting_Internals.md)** — Binary Search invariants, Dual-Pivot QuickSort vs TimSort (`Arrays.sort`), Counting/Radix Sort, Memoization vs Tabulation, Greedy vs DP trade-offs.
+7. **[11 Coding, Data Structures & Concurrency Challenges](11_Coding_Data_Structures_Problems.md)** — 15 classic hands-on Java coding problems (arrays, sliding window, stacks, LRU cache, concurrency).
 
 ---
 
