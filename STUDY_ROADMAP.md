@@ -70,6 +70,7 @@ All **300+ interview topics** are grouped into **17 modular folders**, each numb
 - [04 Distributed Transactions: Saga & Outbox](distributed-systems/04_Distributed_Transactions_Saga_Outbox.md) — Saga, Transactional Outbox + Debezium CDC, Redisson
 - [05 High-Scale System Design Scenarios](distributed-systems/05_System_Design_High_Scale_Scenarios.md) — Flash Sale, Task Scheduler, Payment Idempotency
 - [06 Production Incident Post-Mortems](distributed-systems/06_Production_Incident_PostMortems.md) — HikariCP starvation, 100% CPU dumps, Netty leaks
+- [07 Microservices Patterns End-to-End Deep Dive](distributed-systems/07_Microservices_Patterns_End_to_End_Deep_Dive.md) — API Gateway routing, Saga Orchestration/Choreography, Circuit Breaker, Discovery, BFF, Sidecar
 
 ### ⬛ Week 7 — [`system-design/`](system-design/README.md) · [`devops-security/`](devops-security/README.md) · [`networking-os/`](networking-os/README.md)
 - **System Design Blocks** ([Quick Revision](system-design/QUICK_REVISION.md)): [01 Rate Limiters & ID Generators](system-design/01_Rate_Limiters_ID_Generators_Internals.md) · [02 Partitioning, Replication & Quorums](system-design/02_Partitioning_Replication_Quorums.md) · [03 API Protocols, LB & CDN](system-design/03_API_Protocols_LoadBalancers_CDN.md)

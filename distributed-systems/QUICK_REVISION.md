@@ -2,7 +2,7 @@
 
 > **Navigation**: [Section Index](README.md) | [Master Index](../README.md) | [Master Quick Revision](../QUICK_REVISION.md)
 
-Fast pre-interview revision card distilled from all **6 guides** in distributed-systems/ — one-line analogies, real-world use cases, and senior gotchas.
+Fast pre-interview revision card distilled from all **7 guides** in distributed-systems/ — one-line analogies, real-world use cases, and senior gotchas.
 
 ## 📑 Files in This Section
 - [01. Apache Kafka Production Engineering & Streaming](01_Apache_Kafka_Production_Engineering.md)
@@ -11,6 +11,7 @@ Fast pre-interview revision card distilled from all **6 guides** in distributed-
 - [04. Distributed Transactions: Saga Pattern, Outbox & Distributed Locks](04_Distributed_Transactions_Saga_Outbox.md)
 - [05. Senior System Design: High-Scale Scenarios, Rate Limiters & Protocols](05_System_Design_High_Scale_Scenarios.md)
 - [06. Production Incident Post-Mortems & Live RCA](06_Production_Incident_PostMortems.md)
+- [07. Microservices Patterns — Complete End-to-End Deep Dive](07_Microservices_Patterns_End_to_End_Deep_Dive.md)
 
 ---
 
@@ -59,3 +60,7 @@ Fast pre-interview revision card distilled from all **6 guides** in distributed-
 | :--- | :--- | :--- |
 | **Incident 1: 504 Gateway Timeouts & HikariCP Pool Starvation** | Imagine a waiter who takes your order, goes to the kitchen to tell the chef, but then stands there holding the kitchen door open while waiting for a phone call outside. No one else can get their food because the door is blocked, even though the kitchen is empty and ready to work. | In banking apps, this happens when a server locks a database connection while waiting for a slow external API response, causing all other incoming customer requests to time out. |
 | **Incident 2: 100% CPU Spike & Thread Dump Diagnosis** | Think of this like a person stuck in a never-ending loop trying to solve a complex puzzle that is impossible to finish, with their brain running at max speed the entire time. Because they are working so hard on the broken puzzle, they cannot perform any other tasks like taking orders or answering questions. | This often occurs in web applications when a poorly written regular expression processes a specific input, causing the server to freeze up while trying to calculate the matching pattern indefinitely. |
+
+## 07. Microservices Patterns — Complete End-to-End Deep Dive
+
+See full start-to-end implementations & internals (API Gateway routing, Saga state machine, Circuit Breaker/Bulkhead, Discovery, BFF, Sidecar/Istio, DB-per-Service) in [07_Microservices_Patterns_End_to_End_Deep_Dive.md](07_Microservices_Patterns_End_to_End_Deep_Dive.md).

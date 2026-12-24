@@ -60,6 +60,7 @@ All 40 modules are structured in logical learning phases with deep-dive technica
 ### 🔷 Phase 6: Senior System Design, Governance & AI (Lead / Architect)
 - **[05 Senior System Design: High-Scale Scenarios](distributed-systems/05_System_Design_High_Scale_Scenarios.md)** — Flash Sale anti-overselling, Task Scheduler (`ZSET`), Payment Idempotency, gRPC vs REST.
 - **[06 Production Incident Post-Mortems & Live RCA](distributed-systems/06_Production_Incident_PostMortems.md)** — HikariCP connection starvation, 100% CPU thread dump diagnosis, Netty off-heap memory leak.
+- **[07 Microservices Patterns — Complete End-to-End Deep Dive](distributed-systems/07_Microservices_Patterns_End_to_End_Deep_Dive.md)** — API Gateway internals & routing, Saga state machine, Circuit Breaker/Resilience4j, Service Discovery, BFF, Sidecar/Istio & DB-per-Service.
 - **[03 Enterprise Security, OWASP Top 10 & Zero-Trust](devops-security/03_Enterprise_Security_OWASP_Java.md)** — Insecure Deserialization, SSRF, SQLi, Vault secrets, mTLS Zero-Trust communication.
 - **[04 Build Tools, CI/CD & Deployment Strategies](devops-security/04_Build_Tools_CI_CD_DevOps.md)** — Maven BOM dependency convergence, Blue-Green vs Canary deployments, Feature Toggles.
 - **[02 Engineering Leadership & Monolith Modernization](design-patterns/02_Engineering_Leadership_ADRs_Clean_Code.md)** — Authoring ADRs, Monolith modernization, Blameless 5 Whys RCA.
